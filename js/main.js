@@ -185,6 +185,7 @@ if (year) {
 }
 
 // Everything below is movement. The looks, the distances and the "less motion" rules are in css/style.css.
+addEventListener('click', () => document.documentElement.classList.add('glides'), { capture: true, once: true });
 const header = document.querySelector('.site-header');
 const hero = document.querySelector('.hero');
 if (hero) {

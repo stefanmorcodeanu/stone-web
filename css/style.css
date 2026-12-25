@@ -381,8 +381,9 @@ li > p { color: var(--muted); }
 }
 
 /* Why starting small works */
-.tile { display: flex; justify-content: center; align-items: flex-start; overflow: hidden; border-radius: 24px; background: var(--tile); box-shadow: var(--tray); }
-.why-tile { height: 500px; margin: 28px 0 12px; padding-top: 44px; }
+.tile { display: flex; justify-content: center; align-items: flex-start; overflow: hidden; border-radius: var(--round, 24px); background: var(--tile); box-shadow: var(--tray); }
+.why-lift { margin: 28px 0 12px; }
+.why-tile { height: 500px; padding-top: 44px; }
 .why .phone { --w: 256px; }
 .why-list li { padding: 24px 0; }
 .why-list li + li { border-top: 1px solid var(--line); }
@@ -394,7 +395,8 @@ li > p { color: var(--muted); }
 }
 @media (min-width: 73.75em) {
   .why { display: grid; grid-template-columns: 460px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: clamp(64px, 7.6vw, 110px); }
-  .why-tile { grid-row: 1 / -1; height: 760px; margin: 0; padding-top: 72px; border-radius: 32px; }
+  .why-lift { grid-row: 1 / -1; align-self: start; margin: 0; --round: 32px; }
+  .why-tile { height: 760px; padding-top: 72px; }
   .why .phone { --w: 330px; --edge: 9px; }
   :root[data-platform="android"] .why .phone { --edge: 8px; }
   .why h2 { grid-column: 2; grid-row: 2; margin-bottom: 40px; }
@@ -467,7 +469,8 @@ li > p { color: var(--muted); }
 }
 @media (min-width: 73.75em) {
   .feature-tiles { margin-top: 52px; }
-  .features .tile { height: 460px; padding-top: 52px; border-radius: 28px; }
+  .features .lift { --round: 28px; }
+  .features .tile { height: 460px; padding-top: 52px; }
   .features .tile-widgets { padding-top: 0; }
   .features .phone { --w: 280px; }
   .widgets { width: min(330px, 100% - 32px); }
@@ -555,26 +558,30 @@ li > p { color: var(--muted); }
 
 /* Motion. Nothing here hides anything unless js/main.js is running, and all of it stops for people who ask for less motion. */
 @media (prefers-reduced-motion: reduce) { .site-header.is-stuck { transition: none; } }
-.plan { position: relative; isolation: isolate; }
-.plan::after { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; box-shadow: var(--shadow-lifted); opacity: 0; pointer-events: none; }
+.plan, .lift { position: relative; isolation: isolate; }
+.lift { border-radius: var(--round, 24px); }
+.plan::after, .lift::after { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; box-shadow: var(--shadow-lifted); opacity: 0; pointer-events: none; }
 .plan:has(:focus-visible) { z-index: 2; }
 .plan:has(:focus-visible)::after { opacity: 1; }
 @media (hover: hover) {
-  .plan:hover { z-index: 2; }
-  .plan:hover::after { opacity: 1; }
+  .plan:hover, .lift:hover { z-index: 2; }
+  .plan:hover::after, .lift:hover::after { opacity: 1; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
+  /* Links glide to their section. js/main.js turns it on at the first click, so opening a link like #pricing goes straight there. */
+  .glides { scroll-behavior: smooth; }
+
   /* Buttons give a little when pressed. */
   .button, .nav-download { transition: transform .12s var(--change); }
   .button:active, .nav-download:active { transform: scale(.98); }
 
-  /* A plan lifts off the page. The strip below it keeps the pointer on the card. */
-  .plan { transition: transform .2s var(--change); }
-  .plan::after { transition: opacity .2s var(--change); }
-  .plan::before { content: ''; position: absolute; inset: 100% 0 -4px; }
+  /* A card lifts off the page. The strip below it keeps the pointer on the card. */
+  .plan, .lift { transition: transform .2s var(--change); }
+  .plan::after, .lift::after { transition: opacity .2s var(--change); }
+  .plan::before, .lift::before { content: ''; position: absolute; inset: 100% 0 -4px; }
   .plan:has(:focus-visible) { transform: translateY(-4px); }
-  @media (hover: hover) { .plan:hover { transform: translateY(-4px); } }
+  @media (hover: hover) { .plan:hover, .lift:hover { transform: translateY(-4px); } }
 
   /* The hero picture settles once, then moves a little slower than the page. */
   .hero { view-timeline: --hero; }
