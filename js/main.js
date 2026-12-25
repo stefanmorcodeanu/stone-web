@@ -183,3 +183,127 @@ if (year) {
   slider.addEventListener('change', announce);
   show();
 }
+
+// Everything below is movement. The looks, the distances and the "less motion" rules are in css/style.css.
+const header = document.querySelector('.site-header');
+const hero = document.querySelector('.hero');
+if (hero) {
+  // Header: after the hero it stays at the top, leaves on the way down and comes back on the way up.
+  let last = scrollY;
+  const stick = (on) => {
+    header.style.transition = 'none'; // changing place is not a movement
+    header.classList.toggle('is-stuck', on);
+    header.classList.toggle('is-hidden', on);
+    header.getBoundingClientRect();
+    header.style.transition = '';
+  };
+  const moveHeader = () => {
+    const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+    const stuck = header.classList.contains('is-stuck');
+    if (y < 100) {
+      if (stuck) stick(false);
+    } else if (Math.abs(y - last) < 6) {
+      return;
+    } else {
+      const past = y > hero.offsetHeight - 60;
+      if (past && !stuck) stick(true);
+      // Never away while the keyboard is in it.
+      header.classList.toggle('is-hidden', header.classList.contains('is-stuck') && (!past || y > last) && !header.querySelector(':focus-visible'));
+      if (!past && stuck) setTimeout(() => {
+        if (header.classList.contains('is-hidden') && scrollY <= hero.offsetHeight - 60) stick(false);
+      }, 300);
+    }
+    last = y;
+  };
+  header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+
+  // Browsers without scroll-driven animations: the hero, the phones in their trays and the last stone.
+  const inView = new Set();
+  const drift = () => {
+    for (const el of inView) {
+      const box = el.getBoundingClientRect();
+      const part = (from, to) => Math.max(0, Math.min(1, (from - box.top) / (from - to)));
+      let px;
+      if (el === hero) px = 60 * part(Math.min(0, innerHeight - box.height), -box.height);
+      else if (el.matches('.tile')) px = 24 * (1 - part(innerHeight, -box.height));
+      else px = -20 * (1 - part(innerHeight, Math.min(innerHeight - box.height, innerHeight - 1)));
+      el.style.setProperty('--drift', `${px.toFixed(1)}px`);
+    }
+  };
+  let frame = 0;
+  const queue = () => { frame ||= requestAnimationFrame(() => { frame = 0; moveHeader(); drift(); }); };
+  if (!CSS.supports('animation-timeline: view()')) {
+    const watcher = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) inView[isIntersecting ? 'add' : 'delete'](target);
+      queue();
+    }, { rootMargin: '200px' }); // in place before they show
+    for (const el of [hero, ...document.querySelectorAll('.tile, .closing')]) watcher.observe(el);
+  }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  queue();
+
+  // Small looks like nothing: the stones arrive once, and the sessions count up with them.
+  const wideStones = document.querySelector('.count-wide');
+  const rows = [...document.querySelectorAll('.count-list li')];
+  const wide = matchMedia('(min-width: 73.75em)');
+  const countUp = (num, wait) => {
+    const start = performance.now() + wait;
+    const step = (now) => {
+      const part = Math.max(0, Math.min(1, (now - start) / 700));
+      if (part === 1) { num.removeAttribute('data-now'); return; }
+      num.dataset.now = Math.round(num.textContent * (1 - (1 - part) ** 3));
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const enter = (el, wait) => {
+    entrances.unobserve(el);
+    if (!el.classList.contains('will-enter')) return;
+    el.style.setProperty('--wait', `${wait}ms`);
+    el.classList.replace('will-enter', 'enters');
+    const num = el.querySelector('.num');
+    if (num) countUp(num, wait);
+  };
+  const entrances = new IntersectionObserver((entries) => {
+    const arrived = entries.filter((entry) => entry.intersectionRatio >= .5).map((entry) => entry.target);
+    if (wide.matches) {
+      if (arrived.includes(wideStones)) [wideStones, ...rows].forEach((el, i) => enter(el, i && [0, 120, 200, 320][i - 1]));
+    } else {
+      arrived.forEach((el, i) => enter(el, i * 120));
+    }
+  }, { threshold: .5, rootMargin: '9999999px 0px -8% 0px' }); // what is already above counts as arrived
+  for (const el of [wideStones, ...rows]) {
+    if (el.getBoundingClientRect().top <= innerHeight) continue; // in view already: leave it alone
+    const text = el.querySelector('p');
+    const sessions = text && /^\d+(?= sessions)/.exec(text.textContent);
+    if (sessions) {
+      // The real number stays in the page for screen readers; the counting one is drawn over it.
+      const num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = sessions[0];
+      num.dataset.now = 0;
+      text.firstChild.splitText(sessions[0].length);
+      text.firstChild.replaceWith(num);
+    }
+    el.classList.add('will-enter');
+    entrances.observe(el);
+  }
+  // The other layout: show everything as it is.
+  wide.addEventListener('change', () => [wideStones, ...rows].forEach((el) => {
+    el.classList.remove('will-enter', 'enters');
+    el.querySelector('.num')?.removeAttribute('data-now');
+  }));
+
+  // Trays turn a little toward the mouse.
+  for (const tile of document.querySelectorAll('.tile')) {
+    const turn = (x, y) => { tile.style.setProperty('--x', x.toFixed(2)); tile.style.setProperty('--y', y.toFixed(2)); };
+    tile.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      const box = tile.getBoundingClientRect();
+      tile.classList.add('is-tilted');
+      turn(Math.max(-1, Math.min(1, (event.clientX - box.left) / box.width * 2 - 1)), Math.max(-1, Math.min(1, (event.clientY - box.top) / box.height * 2 - 1)));
+    });
+    tile.addEventListener('pointerleave', () => { tile.classList.remove('is-tilted'); turn(0, 0); });
+  }
+}
