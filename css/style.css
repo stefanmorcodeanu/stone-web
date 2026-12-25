@@ -25,9 +25,7 @@
 
   /* One light, from the upper left like in the hero picture: every shadow falls down and to the right.
      Three layers each: contact, middle, wide and soft. */
-  --shadow-near: 1px 2px 3px rgba(62, 55, 46, .2), 6px 12px 20px -4px rgba(62, 55, 46, .2);
-  --shadow-wide: 20px 40px 60px -12px rgba(62, 55, 46, .26);
-  --shadow-rest: var(--shadow-near), var(--shadow-wide);
+  --shadow-rest: 1px 2px 3px rgba(62, 55, 46, .2), 6px 12px 20px -4px rgba(62, 55, 46, .2), 20px 40px 60px -12px rgba(62, 55, 46, .26);
   --shadow-lifted: 2px 3px 5px rgba(62, 55, 46, .14), 11px 22px 34px -6px rgba(62, 55, 46, .22), 32px 64px 92px -16px rgba(62, 55, 46, .32);
   /* A phone frame: the lit edge is on the left and top, the dark edge on the right and bottom. */
   --frame-edge: inset 1px 1px .5px rgba(255, 255, 255, .34), inset -1px -1px .5px rgba(0, 0, 0, .7);
@@ -609,14 +607,6 @@ li > p { color: var(--muted); }
     .count-list .count-week { animation-delay: .12s; }
     .count-list .count-month { animation-delay: .2s; }
     .count-list .count-year { animation-delay: .32s; }
-  }
-
-  /* With a mouse, a tray turns toward the pointer and the soft shadow of its phone slides the other way. */
-  @media (hover: hover) and (pointer: fine) {
-    .tile { transform: perspective(1200px) rotateX(calc(var(--y, 0) * -3deg)) rotateY(calc(var(--x, 0) * 3deg)); transition: transform .5s var(--change); }
-    .tile .phone { position: relative; box-shadow: var(--frame-edge), var(--shadow-near); }
-    .tile .phone::before { content: ''; position: absolute; z-index: -1; inset: 8px; border-radius: inherit; box-shadow: 20px 40px 60px -4px rgba(62, 55, 46, .26); transform: translate(calc(var(--x, 0) * -8px), calc(var(--y, 0) * -8px)); transition: transform .5s var(--change); }
-    .tile.is-tilted, .tile.is-tilted .phone::before { transition-duration: .15s; }
   }
 }
 @keyframes settle { from { scale: 1.03; } }

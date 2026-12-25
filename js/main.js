@@ -294,16 +294,4 @@ if (hero) {
     el.classList.remove('will-enter', 'enters');
     el.querySelector('.num')?.removeAttribute('data-now');
   }));
-
-  // Trays turn a little toward the mouse.
-  for (const tile of document.querySelectorAll('.tile')) {
-    const turn = (x, y) => { tile.style.setProperty('--x', x.toFixed(2)); tile.style.setProperty('--y', y.toFixed(2)); };
-    tile.addEventListener('pointermove', (event) => {
-      if (event.pointerType !== 'mouse') return;
-      const box = tile.getBoundingClientRect();
-      tile.classList.add('is-tilted');
-      turn(Math.max(-1, Math.min(1, (event.clientX - box.left) / box.width * 2 - 1)), Math.max(-1, Math.min(1, (event.clientY - box.top) / box.height * 2 - 1)));
-    });
-    tile.addEventListener('pointerleave', () => { tile.classList.remove('is-tilted'); turn(0, 0); });
-  }
 }
