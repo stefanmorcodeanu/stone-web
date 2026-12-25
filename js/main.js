@@ -125,3 +125,61 @@ if (row) {
     queue();
   }
 }
+
+// What will you start? Pick a goal, choose the minutes, see what a year adds up to.
+const GOALS = {
+  'Read': 'of reading',
+  'Stretch': 'of stretching',
+  'Write': 'of writing',
+  'Study': 'of studying',
+  'Learn a language': 'of learning a language',
+  'Practice an instrument': 'of practice',
+  'Meditate': 'of meditation',
+};
+const year = document.querySelector('.year');
+if (year) {
+  const slider = year.querySelector('input');
+  const status = year.querySelector('[role="status"]');
+  let goal = 'Read';
+  let timer = 0;
+
+  const show = () => {
+    const total = slider.value * 260; // five days a week, 52 weeks
+    const rest = total % 60;
+    const part = (slider.value - slider.min) / (slider.max - slider.min);
+    // The line fills to the middle of the thumb.
+    slider.style.setProperty('--fill', `calc(14px + (100% - 28px) * ${part})`);
+    slider.setAttribute('aria-valuetext', `${slider.value} minutes`);
+    year.querySelector('.year-minutes').textContent = `${slider.value} min`;
+    year.querySelector('.year-total').textContent = `${Math.floor(total / 60)} h${rest ? ` ${rest} min` : ''}`;
+    year.querySelector('.year-goal').textContent = GOALS[goal];
+  };
+  // Screen readers hear the result once it has settled, not every step on the way.
+  const announce = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      status.textContent = `${year.querySelector('.year-total').textContent.replace('h', 'hours').replace('min', 'minutes')} ${year.querySelector('.year-of').textContent}`;
+    }, 600);
+  };
+
+  const buttons = [...document.querySelectorAll('.goals li')].map((li) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.append(...li.childNodes);
+    li.append(button);
+    li.classList.add('is-choice');
+    const name = button.querySelector('.activity').textContent;
+    button.setAttribute('aria-pressed', name === goal);
+    button.addEventListener('click', () => {
+      goal = name;
+      for (const other of buttons) other.setAttribute('aria-pressed', other === button);
+      slider.value = parseInt(button.querySelector('.minutes').textContent, 10);
+      show();
+      announce();
+    });
+    return button;
+  });
+  slider.addEventListener('input', show);
+  slider.addEventListener('change', announce);
+  show();
+}

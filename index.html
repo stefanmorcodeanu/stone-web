@@ -17,7 +17,8 @@
 })();
   </script>
   <script>
-/* Lets css/style.css lay out the evening as one story from the first paint, so nothing jumps. */
+/* JavaScript is on: css/style.css lays out the evening as one story and shows the minutes slider
+   from the first paint, so nothing jumps. */
 document.documentElement.dataset.story = '';
 /* Fetch the hero picture early. The file must be the one css/style.css picks: same widths, same pixel densities. */
 (function () {
@@ -270,8 +271,16 @@ document.documentElement.dataset.story = '';
       <div>
         <h2 id="start-title">What will you start?</h2>
         <p class="intro">Pick one of these or name your own. <span class="from-441">These lengths are only a suggestion, and shorter is fine.</span><span class="to-440">Shorter is fine.</span></p>
+        <!-- Needs js/main.js, and is not shown without it. -->
+        <div class="year">
+          <div class="year-top"><label for="session-minutes">Minutes per session</label> <span class="year-minutes" aria-hidden="true">20 min</span></div>
+          <input type="range" id="session-minutes" min="5" max="60" step="5" value="20" aria-valuetext="20 minutes" autocomplete="off">
+          <p class="year-total">86 h 40 min</p>
+          <p class="year-of"><span class="year-goal">of reading</span> in a year, five days a week</p>
+          <p class="visually-hidden" role="status"></p>
+        </div>
       </div>
-      <ul>
+      <ul class="goals">
         <li><span class="activity">Read</span> <span class="minutes">20 min</span></li>
         <li><span class="activity">Stretch</span> <span class="minutes">15 min</span></li>
         <li><span class="activity">Write</span> <span class="minutes">20 min</span></li>

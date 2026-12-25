@@ -401,9 +401,34 @@ li > p { color: var(--muted); }
 .start li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 13px 0; border-top: 1px solid var(--line); }
 .activity { --lo: 28; --hi: 44; min-width: 0; line-height: 1.2; font-weight: 600; letter-spacing: -.027em; overflow-wrap: anywhere; }
 .minutes { flex: none; font-size: 1rem; line-height: 1.2; color: var(--muted); }
+
+/* Read aloud, not shown. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* With JavaScript each goal is a button. The chosen one is darker, with a line under it. */
+.start .is-choice { padding: 0; }
+.is-choice button { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; width: 100%; padding: 13px 0; border: 0; background: none; color: var(--muted); font: inherit; text-align: left; cursor: pointer; transition: color .2s var(--change); }
+.is-choice button::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--ink); opacity: 0; transition: opacity .2s var(--change); }
+.is-choice button:hover, .is-choice [aria-pressed="true"] { color: var(--ink); }
+.is-choice [aria-pressed="true"]::after { opacity: 1; }
+
+/* What the minutes add up to in a year. */
+.year { display: none; container-type: inline-size; margin-bottom: 28px; padding: 20px 20px 22px; border-radius: 20px; background: var(--card); }
+:root[data-story] .year { display: block; }
+.year-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
+.year-top label { font-weight: 600; }
+.year-total { margin-top: 10px; font-size: min(3.25rem, 14.5cqi); line-height: 1.1; font-weight: 600; letter-spacing: -.035em; white-space: nowrap; }
+.year-of { margin-top: 6px; color: var(--muted); }
+/* The thumb is 44px to touch and looks 28px: the rest is a see-through border. */
+.year input { --track: linear-gradient(90deg, var(--ink) var(--fill, 33%), #C9C9C5 0); -webkit-appearance: none; appearance: none; display: block; width: calc(100% + 16px); height: 44px; margin: 6px -8px 0; background: none; cursor: pointer; touch-action: pan-y; }
+.year input::-webkit-slider-runnable-track { height: 44px; background: var(--track) center / calc(100% - 16px) 4px no-repeat; }
+.year input::-moz-range-track { height: 44px; background: var(--track) center / calc(100% - 16px) 4px no-repeat; }
+.year input::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 44px; height: 44px; border: 8px solid transparent; border-radius: 50%; background: var(--ink) padding-box; }
+.year input::-moz-range-thumb { box-sizing: border-box; width: 44px; height: 44px; border: 8px solid transparent; border-radius: 50%; background: var(--ink) padding-box; }
 @media (min-width: 56.25em) {
   .start { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 56px; }
-  .start li { padding: 18px 0; }
+  .start li, .is-choice button { padding: 18px 0; }
+  .year { margin-bottom: 0; padding: 26px 26px 28px; border-radius: 24px; }
   .minutes { font-size: 1.125rem; }
 }
 @media (min-width: 73.75em) {
