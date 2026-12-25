@@ -83,4 +83,45 @@ if (row) {
     const [first, second] = row.querySelectorAll('li');
     row.scrollBy({ left: step * (second.offsetLeft - first.offsetLeft) });
   });
+
+  // The story on large screens: the step whose text has reached the middle of the screen is the active one.
+  // The layout and all movement are in css/style.css; scrolling stays the browser's own.
+  const evening = row.closest('.evening');
+  const steps = [...row.querySelectorAll('.step')];
+  const dots = [...row.querySelectorAll('.evening-nav button')];
+  const reached = new Set();
+  const observer = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) reached[isIntersecting ? 'add' : 'delete'](target);
+    const active = Math.max(0, reached.size - 1);
+    evening.dataset.step = active;
+    dots.forEach((dot, i) => { if (i === active) dot.setAttribute('aria-current', 'step'); else dot.removeAttribute('aria-current'); });
+    if (active === steps.length - 1) evening.classList.add('has-stone');
+  }, { rootMargin: '9999999px 0px -50% 0px' }); // everything above the middle counts, however fast the scroll
+  steps.forEach((step) => observer.observe(step));
+  dots.forEach((dot, i) => dot.addEventListener('click', () => {
+    const box = steps[i].getBoundingClientRect();
+    scrollBy({ top: box.top + box.height / 2 - innerHeight / 2 + 1, behavior: 'smooth' });
+  }));
+
+  // Swipe row, for browsers without scroll-driven animations: same sizes as in css/style.css.
+  if (!CSS.supports('animation-timeline: view(inline)')) {
+    const swipes = matchMedia('(max-width: 73.6875em) and (prefers-reduced-motion: no-preference)');
+    const items = [...row.querySelectorAll('li')];
+    let frame = 0;
+    const draw = () => {
+      frame = 0;
+      const view = row.getBoundingClientRect();
+      const boxes = items.map((li) => li.getBoundingClientRect());
+      items.forEach((li, i) => {
+        const shown = Math.min(boxes[i].right, view.right) - Math.max(boxes[i].left, view.left);
+        const part = Math.max(0, Math.min(1, shown / boxes[i].width));
+        li.firstElementChild.style.transform = swipes.matches && part < 1 ? `scale(${0.94 + 0.06 * part})` : '';
+      });
+    };
+    const queue = () => { frame ||= requestAnimationFrame(draw); };
+    row.addEventListener('scroll', queue, { passive: true });
+    swipes.addEventListener('change', queue);
+    addEventListener('resize', queue);
+    queue();
+  }
 }
