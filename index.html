@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+/* Tested on iPhone, iPad, Pixel, Samsung, Mac and Windows signatures. Inline it in <head>, before any CSS. */
+(function () {
+  var root = document.documentElement, ua = navigator.userAgent || '', d = navigator.userAgentData;
+  var forced = new URLSearchParams(location.search).get('platform');        // ?platform=ios or ?platform=android, for testing
+  var android = (d && d.platform === 'Android') || /Android/i.test(ua);
+  var ios = /iPhone|iPod|iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPadOS says it is a Mac
+  var device = android ? 'android' : ios ? 'ios' : 'desktop';
+  if (forced === 'ios' || forced === 'android') device = forced;
+  root.dataset.device = device;                                              // ios, android or desktop: which buttons
+  root.dataset.platform = device === 'android' ? 'android' : 'ios';          // ios or android: which pictures
+})();
+  </script>
+  <script>
+/* Fetch the hero picture early. The file must be the one css/style.css picks: same widths, same pixel densities. */
+(function () {
+  var is = function (q) { return matchMedia(q).matches; }, dense = is('(min-resolution: 1.01dppx)'), name;
+  if (is('(max-width: 27.5em)')) name = 'mobile-P-' + (is('(min-resolution: 2.01dppx)') ? 1170 : 780);
+  else if (is('(min-width: 90.0625em)')) name = 'wide-P-' + (dense ? 4400 : 2702);
+  else name = 'desktop-P-' + (dense && is('(min-width: 56.3125em)') ? 2400 : 1600);
+  var link = document.createElement('link');
+  link.rel = 'preload'; link.as = 'image'; link.type = 'image/avif'; link.fetchPriority = 'high';
+  link.href = 'assets/img/hero-' + name.replace('P', document.documentElement.dataset.platform) + '.avif';
+  document.head.appendChild(link);
+})();
+  </script>
+  <title>Stone: Start with twenty minutes</title>
+  <meta name="description" content="Stone locks the apps that distract you, times one short session, and gives you a stone for finishing it.">
+  <link rel="canonical" href="https://stefanmorcodeanu.github.io/stone-web/">
+  <meta name="theme-color" content="#DBDCD9">
+  <link rel="preload" href="assets/fonts/mona-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/icons/icon-512.png" sizes="512x512" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Stone">
+  <meta property="og:title" content="Stone: Start with twenty minutes">
+  <meta property="og:description" content="Stone locks the apps that distract you, times one short session, and gives you a stone for finishing it.">
+  <meta property="og:url" content="https://stefanmorcodeanu.github.io/stone-web/">
+  <meta property="og:image" content="https://stefanmorcodeanu.github.io/stone-web/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stone: Start with twenty minutes">
+  <meta name="twitter:description" content="Stone locks the apps that distract you, times one short session, and gives you a stone for finishing it.">
+  <meta name="twitter:image" content="https://stefanmorcodeanu.github.io/stone-web/assets/og.png">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="logo" href="./">Stone</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#why">Why small works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a class="nav-download" href="#download">Download</a></li>
+      </ul>
+    </nav>
+    <button class="icon-button menu-button" type="button" aria-label="Open menu" aria-haspopup="dialog" commandfor="menu" command="show-modal">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>
+    </button>
+  </header>
+
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <div class="menu-top">
+      <a class="logo" href="./">Stone</a>
+      <button class="icon-button" type="button" aria-label="Close menu" commandfor="menu" command="close">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Menu">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#why">Why small works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#download">Download</a></li>
+      </ul>
+    </nav>
+  </dialog>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 class="hero-title" id="hero-title">Start with twenty minutes.</h1>
+        <p class="hero-lead">Stone locks the apps that distract you, times one short session, and gives you a stone for finishing it.<span class="from-441"> Small sessions add up to the goal.</span></p>
+        <div class="stores">
+          <span class="button store is-soon" data-store="ios">Coming soon on the App Store</span>
+          <span class="button store is-soon" data-store="android">Coming soon on Google Play</span>
+        </div>
+        <p class="hero-note">Try it free for 7 days with the yearly plan. A paid plan is needed after that.</p>
+      </div>
+      <div class="hero-picture"></div>
+    </section>
+
+    <section class="about" aria-label="What Stone is">
+      <p>Stone is a focus app for people who want to read more, move more or learn something, and keep ending up on their phone. <span>It clears a small space in your day and helps you use it.</span></p>
+    </section>
+
+    <section class="evening" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">One evening with Stone</h2>
+      <div class="evening-row" role="region" aria-label="The evening, step by step" tabindex="0">
+        <ol>
+          <li>
+            <div class="phone">
+              <picture class="for-ios">
+                <source type="image/avif" srcset="assets/img/ios-today-400.avif 400w, assets/img/ios-today-800.avif 800w" sizes="(min-width: 73.75em) 256px, 250px">
+                <img src="assets/img/ios-today-800.webp" srcset="assets/img/ios-today-400.webp 400w, assets/img/ios-today-800.webp 800w" sizes="(min-width: 73.75em) 256px, 250px" width="800" height="1739" alt="The Today screen, ready to start a session" loading="lazy">
+              </picture>
+              <picture class="for-android">
+                <source type="image/avif" srcset="assets/img/android-today-400.avif 400w, assets/img/android-today-800.avif 800w" sizes="(min-width: 73.75em) 256px, 250px">
+                <img src="assets/img/android-today-800.webp" srcset="assets/img/android-today-400.webp 400w, assets/img/android-today-800.webp 800w" sizes="(min-width: 73.75em) 256px, 250px" width="800" height="1777" alt="The Today screen, ready to start a session" loading="lazy">
+              </picture>
+            </div>
+            <time datetime="20:00">20:00</time>
+            <h3>Your apps lock</h3>
+            <p>You pick the time and the apps. When it comes, a block screen covers them, and starting is the easy thing to do.</p>
+          </li>
+          <li>
+            <div class="phone">
+              <picture class="for-ios">
+                <source type="image/avif" srcset="assets/img/ios-session-400.avif 400w, assets/img/ios-session-800.avif 800w" sizes="(min-width: 73.75em) 256px, 250px">
+                <img src="assets/img/ios-session-800.webp" srcset="assets/img/ios-session-400.webp 400w, assets/img/ios-session-800.webp 800w" sizes="(min-width: 73.75em) 256px, 250px" width="800" height="1739" alt="A reading session with about 16 minutes left" loading="lazy">
+              </picture>
+              <picture class="for-android">
+                <source type="image/avif" srcset="assets/img/android-session-400.avif 400w, assets/img/android-session-800.avif 800w" sizes="(min-width: 73.75em) 256px, 250px">
+                <img src="assets/img/android-session-800.webp" srcset="assets/img/android-session-400.webp 400w, assets/img/android-session-800.webp 800w" sizes="(min-width: 73.75em) 256px, 250px" width="800" height="1777" alt="A reading session with about 16 minutes left" loading="lazy">
+              </picture>
+            </div>
+            <time datetime="20:01">20:01</time>
+            <h3>You do one thing</h3>
+            <p>One timer and nothing else. If you are enjoying it, add fifteen minutes.</p>
+          </li>
+          <li>
+            <div class="phone">
+              <picture class="for-ios">
+                <source type="image/avif" srcset="assets/img/ios-checkin-400.avif 400w, assets/img/ios-checkin-800.avif 800w" sizes="(min-width: 73.75em) 256px, 250px">
+                <img src="assets/img/ios-checkin-800.webp" srcset="assets/img/ios-checkin-400.webp 400w, assets/img/ios-checkin-800.webp 800w" sizes="(min-width: 73.75em) 256px, 250px" width="800" height="1739" alt="The check-in with three choices" loading="lazy">
+              </picture>
+              <picture class="for-android">
+                <source type="image/avif" srcset="assets/img/android-checkin-400.avif 400w, assets/img/android-checkin-800.avif 800w" sizes="(min-width: 73.75em) 256px, 250px">
+                <img src="assets/img/android-checkin-800.webp" srcset="assets/img/android-checkin-400.webp 400w, assets/img/android-checkin-800.webp 800w" sizes="(min-width: 73.75em) 256px, 250px" width="800" height="1777" alt="The check-in with three choices" loading="lazy">
+              </picture>
+            </div>
+            <time datetime="20:20">20:20</time>
+            <h3>You answer honestly</h3>
+            <p>Did it, part of it, or not this time. Only you see the answer.</p>
+          </li>
+          <li>
+            <div class="phone">
+              <picture class="for-ios">
+                <source type="image/avif" srcset="assets/img/ios-stone-400.avif 400w, assets/img/ios-stone-800.avif 800w" sizes="(min-width: 73.75em) 256px, 250px">
+                <img src="assets/img/ios-stone-800.webp" srcset="assets/img/ios-stone-400.webp 400w, assets/img/ios-stone-800.webp 800w" sizes="(min-width: 73.75em) 256px, 250px" width="800" height="1739" alt="The new stone, number 48" loading="lazy">
+              </picture>
+              <picture class="for-android">
+                <source type="image/avif" srcset="assets/img/android-stone-400.avif 400w, assets/img/android-stone-800.avif 800w" sizes="(min-width: 73.75em) 256px, 250px">
+                <img src="assets/img/android-stone-800.webp" srcset="assets/img/android-stone-400.webp 400w, assets/img/android-stone-800.webp 800w" sizes="(min-width: 73.75em) 256px, 250px" width="800" height="1777" alt="The new stone, number 48" loading="lazy">
+              </picture>
+            </div>
+            <time datetime="20:21">20:21</time>
+            <h3>You keep a stone</h3>
+            <p>One finished session, one stone. It stays yours whatever happens tomorrow.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="count" aria-labelledby="count-title">
+      <h2 id="count-title">Small looks like nothing, until you count it.</h2>
+      <p class="intro">Twenty minutes, five days a week. Every stone <span class="from-1180">below </span>is one session.</p>
+      <div class="count-wide" aria-hidden="true">
+        <picture>
+          <source type="image/avif" srcset="assets/img/stones-year-1440.avif 1440w, assets/img/stones-year-2400.avif 2400w" sizes="(min-width: 90em) 1440px, 100vw">
+          <img src="assets/img/stones-year-2400.webp" srcset="assets/img/stones-year-1440.webp 1440w, assets/img/stones-year-2400.webp 2400w" sizes="(min-width: 90em) 1440px, 100vw" width="2400" height="800" alt="" loading="lazy">
+        </picture>
+      </div>
+      <ul class="count-list">
+        <li class="count-evening">
+          <div class="count-label"><h3>One evening</h3><p>20 minutes</p></div>
+          <picture class="count-stones">
+            <source type="image/avif" srcset="assets/img/count-evening-205.avif">
+            <img src="assets/img/count-evening-205.webp" width="205" height="180" alt="" loading="lazy">
+          </picture>
+        </li>
+        <li class="count-week">
+          <div class="count-label"><h3>One week</h3><p>5 sessions, 1 h 40 min</p></div>
+          <picture class="count-stones">
+            <source type="image/avif" srcset="assets/img/count-week-365.avif">
+            <img src="assets/img/count-week-365.webp" width="365" height="180" alt="" loading="lazy">
+          </picture>
+        </li>
+        <li class="count-month">
+          <div class="count-label"><h3>One month</h3><p>22 sessions, 7 h 20 min</p></div>
+          <picture class="count-stones">
+            <source type="image/avif" srcset="assets/img/count-month-490.avif">
+            <img src="assets/img/count-month-490.webp" width="490" height="230" alt="" loading="lazy">
+          </picture>
+        </li>
+        <li class="count-year">
+          <div class="count-label"><h3>One year</h3><p>260 sessions, 86 h 40 min</p></div>
+          <picture class="count-stones">
+            <source type="image/avif" srcset="assets/img/count-year-540.avif 540w, assets/img/count-year-1080.avif 1080w" sizes="(min-width: 43.75em) 520px, 362px">
+            <img src="assets/img/count-year-1080.webp" srcset="assets/img/count-year-540.webp 540w, assets/img/count-year-1080.webp 1080w" sizes="(min-width: 43.75em) 520px, 362px" width="1080" height="400" alt="" loading="lazy">
+          </picture>
+        </li>
+      </ul>
+    </section>
+
+    <section class="why" id="why" aria-labelledby="why-title">
+      <h2 id="why-title">Why starting small works</h2>
+      <div class="why-tile tile">
+        <div class="phone">
+          <picture class="for-ios">
+            <source type="image/avif" srcset="assets/img/ios-journey-400.avif 400w, assets/img/ios-journey-800.avif 800w" sizes="(min-width: 73.75em) 312px, 242px">
+            <img src="assets/img/ios-journey-800.webp" srcset="assets/img/ios-journey-400.webp 400w, assets/img/ios-journey-800.webp 800w" sizes="(min-width: 73.75em) 312px, 242px" width="800" height="1739" alt="The Journey screen with 47 stones and a calendar" loading="lazy">
+          </picture>
+          <picture class="for-android">
+            <source type="image/avif" srcset="assets/img/android-journey-400.avif 400w, assets/img/android-journey-800.avif 800w" sizes="(min-width: 73.75em) 312px, 242px">
+            <img src="assets/img/android-journey-800.webp" srcset="assets/img/android-journey-400.webp 400w, assets/img/android-journey-800.webp 800w" sizes="(min-width: 73.75em) 312px, 242px" width="800" height="1777" alt="The Journey screen with 47 stones and a calendar" loading="lazy">
+          </picture>
+        </div>
+      </div>
+      <ul class="why-list">
+        <li>
+          <h3>It is hard to say no to twenty minutes</h3>
+          <p>An hour needs a good day. Twenty minutes fits into an ordinary one, so you start more often. You can go as low as five.</p>
+        </li>
+        <li>
+          <h3>The decision is already made</h3>
+          <p>You choose the time once, when you are clear-headed. In the evening there is nothing to argue with.</p>
+        </li>
+        <li>
+          <h3>A missed day costs nothing</h3>
+          <p>There is no streak to lose. Your stones stay, the count carries on, and tomorrow is a normal day.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="start" aria-labelledby="start-title">
+      <div>
+        <h2 id="start-title">What will you start?</h2>
+        <p class="intro">Pick one of these or name your own. <span class="from-441">These lengths are only a suggestion, and shorter is fine.</span><span class="to-440">Shorter is fine.</span></p>
+      </div>
+      <ul>
+        <li><span class="activity">Read</span> <span class="minutes">20 min</span></li>
+        <li><span class="activity">Stretch</span> <span class="minutes">15 min</span></li>
+        <li><span class="activity">Write</span> <span class="minutes">20 min</span></li>
+        <li><span class="activity">Study</span> <span class="minutes">45 min</span></li>
+        <li><span class="activity">Learn a language</span> <span class="minutes">15 min</span></li>
+        <li><span class="activity">Practice an instrument</span> <span class="minutes">30 min</span></li>
+        <li><span class="activity">Meditate</span> <span class="minutes">15 min</span></li>
+      </ul>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">The rest of the app</h2>
+      <ul class="feature-tiles">
+        <li>
+          <div class="tile">
+            <div class="phone">
+              <picture class="for-ios">
+                <source type="image/avif" srcset="assets/img/ios-routine-400.avif 400w, assets/img/ios-routine-800.avif 800w" sizes="(min-width: 73.75em) 264px, 238px">
+                <img src="assets/img/ios-routine-800.webp" srcset="assets/img/ios-routine-400.webp 400w, assets/img/ios-routine-800.webp 800w" sizes="(min-width: 73.75em) 264px, 238px" width="800" height="1739" alt="The routine editor with days, time and blocked apps" loading="lazy">
+              </picture>
+              <picture class="for-android">
+                <source type="image/avif" srcset="assets/img/android-routine-400.avif 400w, assets/img/android-routine-800.avif 800w" sizes="(min-width: 73.75em) 264px, 238px">
+                <img src="assets/img/android-routine-800.webp" srcset="assets/img/android-routine-400.webp 400w, assets/img/android-routine-800.webp 800w" sizes="(min-width: 73.75em) 264px, 238px" width="800" height="1777" alt="The routine editor with days, time and blocked apps" loading="lazy">
+              </picture>
+            </div>
+          </div>
+          <h3>Your days, your times</h3>
+          <p>Choose the days, the time and the apps for each routine. Stone repeats it every week.</p>
+        </li>
+        <li>
+          <div class="tile">
+            <div class="phone">
+              <picture class="for-ios">
+                <source type="image/avif" srcset="assets/img/ios-review-400.avif 400w, assets/img/ios-review-800.avif 800w" sizes="(min-width: 73.75em) 264px, 238px">
+                <img src="assets/img/ios-review-800.webp" srcset="assets/img/ios-review-400.webp 400w, assets/img/ios-review-800.webp 800w" sizes="(min-width: 73.75em) 264px, 238px" width="800" height="1739" alt="The weekly review with stones, focused time and a note" loading="lazy">
+              </picture>
+              <picture class="for-android">
+                <source type="image/avif" srcset="assets/img/android-review-400.avif 400w, assets/img/android-review-800.avif 800w" sizes="(min-width: 73.75em) 264px, 238px">
+                <img src="assets/img/android-review-800.webp" srcset="assets/img/android-review-400.webp 400w, assets/img/android-review-800.webp 800w" sizes="(min-width: 73.75em) 264px, 238px" width="800" height="1777" alt="The weekly review with stones, focused time and a note" loading="lazy">
+              </picture>
+            </div>
+          </div>
+          <h3>A look back on Sunday</h3>
+          <p>See your stones and focused time for the week, then write down one thing to change.</p>
+        </li>
+        <li>
+          <div class="tile tile-widgets">
+            <div class="widgets">
+              <picture class="for-ios">
+                <source type="image/avif" srcset="assets/img/ios-widget-locked-240.avif 240w, assets/img/ios-widget-locked-474.avif 474w" sizes="158px">
+                <img src="assets/img/ios-widget-locked-474.webp" srcset="assets/img/ios-widget-locked-240.webp 240w, assets/img/ios-widget-locked-474.webp 474w" sizes="158px" width="474" height="474" alt="Small widget with a Start button" loading="lazy">
+              </picture>
+              <picture class="for-android">
+                <source type="image/avif" srcset="assets/img/android-widget-locked-240.avif 240w, assets/img/android-widget-locked-474.avif 474w" sizes="158px">
+                <img src="assets/img/android-widget-locked-474.webp" srcset="assets/img/android-widget-locked-240.webp 240w, assets/img/android-widget-locked-474.webp 474w" sizes="158px" width="474" height="474" alt="Small widget with a Start button" loading="lazy">
+              </picture>
+              <picture class="for-ios">
+                <source type="image/avif" srcset="assets/img/ios-widget-session-240.avif 240w, assets/img/ios-widget-session-474.avif 474w" sizes="158px">
+                <img src="assets/img/ios-widget-session-474.webp" srcset="assets/img/ios-widget-session-240.webp 240w, assets/img/ios-widget-session-474.webp 474w" sizes="158px" width="474" height="474" alt="Small widget with the time left" loading="lazy">
+              </picture>
+              <picture class="for-android">
+                <source type="image/avif" srcset="assets/img/android-widget-session-240.avif 240w, assets/img/android-widget-session-474.avif 474w" sizes="158px">
+                <img src="assets/img/android-widget-session-474.webp" srcset="assets/img/android-widget-session-240.webp 240w, assets/img/android-widget-session-474.webp 474w" sizes="158px" width="474" height="474" alt="Small widget with the time left" loading="lazy">
+              </picture>
+              <picture class="for-ios wide">
+                <source type="image/avif" srcset="assets/img/ios-widget-medium-510.avif 510w, assets/img/ios-widget-medium-1014.avif 1014w" sizes="330px">
+                <img src="assets/img/ios-widget-medium-1014.webp" srcset="assets/img/ios-widget-medium-510.webp 510w, assets/img/ios-widget-medium-1014.webp 1014w" sizes="330px" width="1014" height="474" alt="Medium widget with the week as stones" loading="lazy">
+              </picture>
+              <picture class="for-android wide">
+                <source type="image/avif" srcset="assets/img/android-widget-medium-510.avif 510w, assets/img/android-widget-medium-1014.avif 1014w" sizes="330px">
+                <img src="assets/img/android-widget-medium-1014.webp" srcset="assets/img/android-widget-medium-510.webp 510w, assets/img/android-widget-medium-1014.webp 1014w" sizes="330px" width="1014" height="484" alt="Medium widget with the week as stones" loading="lazy">
+              </picture>
+            </div>
+          </div>
+          <h3>On your <span class="for-ios">Home Screen</span><span class="for-android">home screen</span></h3>
+          <p>See what comes next and start a session from the widget.</p>
+        </li>
+      </ul>
+      <ul class="feature-notes">
+        <li>
+          <h3>Deep Focus</h3>
+          <p>Block everything except the apps you allow.</p>
+        </li>
+        <!-- Not built in the Android app yet. When it is, remove "for-ios" here and in the plan list below. -->
+        <li class="for-ios">
+          <h3>Milestones</h3>
+          <p>Ten markers along the way, from your first stone to number 365.</p>
+        </li>
+        <li class="for-ios">
+          <h3>On the Lock Screen</h3>
+          <p>The timer stays on your Lock Screen and in the Dynamic Island during a session.</p>
+        </li>
+        <li class="for-android">
+          <h3>In your notifications</h3>
+          <p>The timer stays in your notifications during a session.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">One app. Pick how you pay.</h2>
+      <p class="intro">Every plan includes everything. Try it free for 7 days with the yearly plan. A paid plan is needed after that.</p>
+      <ul class="plans">
+        <li class="plan plan-yearly">
+          <div class="plan-top"><h3>Yearly</h3><span class="badge">7 days free</span></div>
+          <p class="price"><strong>$49.99</strong> <span>per year</span></p>
+          <p class="plan-text">Works out at $4.17 a month.<br>Save 58%.</p>
+          <a class="button plan-button" href="#download">Start free trial</a>
+        </li>
+        <li class="plan">
+          <div class="plan-top"><h3>Monthly</h3></div>
+          <p class="price"><strong>$9.99</strong> <span>per month</span></p>
+          <p class="plan-text">Billed monthly. Cancel anytime.</p>
+          <a class="button plan-button" href="#download" aria-label="Get Stone, monthly plan">Get Stone</a>
+        </li>
+        <li class="plan">
+          <div class="plan-top"><h3>Lifetime</h3></div>
+          <p class="price"><strong>$99.99</strong> <span>once</span></p>
+          <p class="plan-text">Pay once. No subscription.</p>
+          <a class="button plan-button" href="#download" aria-label="Get Stone, lifetime plan">Get Stone</a>
+        </li>
+      </ul>
+      <ul class="included" aria-label="In every plan">
+        <li>Unlimited routines</li>
+        <li>Unlimited blocked apps</li>
+        <li>Deep Focus</li>
+        <li>Focus timer and honest check-in</li>
+        <li><span class="for-ios">Journey, stones and milestones</span><span class="for-android">Journey and stones</span></li>
+        <li>Weekly review</li>
+        <li>Widgets</li>
+      </ul>
+      <p class="small-print">Prices in USD. Your store shows the price for your country. Subscriptions renew until you cancel in the App Store or Google Play.</p>
+    </section>
+
+    <section class="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">Questions</h2>
+      <div class="question">
+        <h3>Is Stone free?</h3>
+        <p>No. The yearly plan starts with a 7-day free trial, so you can try everything first. After that you need a yearly, monthly or lifetime plan.</p>
+      </div>
+      <div class="question">
+        <h3>What happens to my stones if I stop paying?</h3>
+        <p>They stay. You can still see your stones and history. Your routines pause, nothing stays blocked, and everything picks up where it was if you come back.</p>
+      </div>
+      <div class="question">
+        <h3>How does the free trial work?</h3>
+        <p>You pay nothing today. The App Store or Google Play charges the yearly price when the 7 days end, unless you cancel at least 24 hours before.</p>
+      </div>
+    </section>
+
+    <section class="closing" id="download" aria-labelledby="download-title">
+      <picture class="closing-wide">
+        <source type="image/avif" srcset="assets/img/closing-desktop-1376.avif 1376w, assets/img/closing-desktop-2064.avif 2064w" sizes="1376px">
+        <img src="assets/img/closing-desktop-2064.webp" srcset="assets/img/closing-desktop-1376.webp 1376w, assets/img/closing-desktop-2064.webp 2064w" sizes="1376px" width="2064" height="840" alt="" loading="lazy">
+      </picture>
+      <div class="closing-text">
+        <h2 id="download-title">Tonight, just one.</h2>
+        <p>No account, no ads, no tracking. Everything stays on your phone.</p>
+        <div class="stores">
+          <span class="button store is-soon" data-store="ios">Coming soon on the App Store</span>
+          <span class="button store is-soon" data-store="android">Coming soon on Google Play</span>
+        </div>
+      </div>
+      <picture class="closing-stone">
+        <source type="image/avif" srcset="assets/img/closing-mobile-450.avif 450w, assets/img/closing-mobile-900.avif 900w" sizes="330px">
+        <img src="assets/img/closing-mobile-900.webp" srcset="assets/img/closing-mobile-450.webp 450w, assets/img/closing-mobile-900.webp 900w" sizes="330px" width="900" height="560" alt="" loading="lazy">
+      </picture>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Stone</p>
+    <ul>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

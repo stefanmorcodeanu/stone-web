@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+/* Tested on iPhone, iPad, Pixel, Samsung, Mac and Windows signatures. Inline it in <head>, before any CSS. */
+(function () {
+  var root = document.documentElement, ua = navigator.userAgent || '', d = navigator.userAgentData;
+  var forced = new URLSearchParams(location.search).get('platform');        // ?platform=ios or ?platform=android, for testing
+  var android = (d && d.platform === 'Android') || /Android/i.test(ua);
+  var ios = /iPhone|iPod|iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPadOS says it is a Mac
+  var device = android ? 'android' : ios ? 'ios' : 'desktop';
+  if (forced === 'ios' || forced === 'android') device = forced;
+  root.dataset.device = device;                                              // ios, android or desktop: which buttons
+  root.dataset.platform = device === 'android' ? 'android' : 'ios';          // ios or android: which pictures
+})();
+  </script>
+  <title>Privacy | Stone</title>
+  <meta name="description" content="What Stone stores, what it never collects, and how blocking works on iPhone and Android.">
+  <link rel="canonical" href="https://stefanmorcodeanu.github.io/stone-web/privacy.html">
+  <meta name="theme-color" content="#DBDCD9">
+  <link rel="preload" href="assets/fonts/mona-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/icons/icon-512.png" sizes="512x512" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Stone">
+  <meta property="og:title" content="Privacy | Stone">
+  <meta property="og:description" content="What Stone stores, what it never collects, and how blocking works on iPhone and Android.">
+  <meta property="og:url" content="https://stefanmorcodeanu.github.io/stone-web/privacy.html">
+  <meta property="og:image" content="https://stefanmorcodeanu.github.io/stone-web/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy | Stone">
+  <meta name="twitter:description" content="What Stone stores, what it never collects, and how blocking works on iPhone and Android.">
+  <meta name="twitter:image" content="https://stefanmorcodeanu.github.io/stone-web/assets/og.png">
+  <script src="js/main.js" defer></script>
+</head>
+<body class="text-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">Stone</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html#how">How it works</a></li>
+        <li><a href="index.html#why">Why small works</a></li>
+        <li><a href="index.html#pricing">Pricing</a></li>
+        <li><a class="nav-download" href="index.html#download">Download</a></li>
+      </ul>
+    </nav>
+    <button class="icon-button menu-button" type="button" aria-label="Open menu" aria-haspopup="dialog" commandfor="menu" command="show-modal">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>
+    </button>
+  </header>
+
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <div class="menu-top">
+      <a class="logo" href="index.html">Stone</a>
+      <button class="icon-button" type="button" aria-label="Close menu" commandfor="menu" command="close">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Menu">
+      <ul>
+        <li><a href="index.html#how">How it works</a></li>
+        <li><a href="index.html#why">Why small works</a></li>
+        <li><a href="index.html#pricing">Pricing</a></li>
+        <li><a href="index.html#download">Download</a></li>
+      </ul>
+    </nav>
+  </dialog>
+
+  <main id="main" tabindex="-1">
+    <article class="prose">
+      <h1>Privacy</h1>
+      <h2>The short version</h2>
+      <p>Stone has no account, no server, no analytics, no ads and no tracking. Your routines, sessions and stones are stored on your phone only.</p>
+      <h2>What Stone stores</h2>
+      <ul>
+        <li>Your routines: title, schedule, length, and the apps you chose to block.</li>
+        <li>Your sessions, check-in answers and optional notes.</li>
+        <li>Your settings.</li>
+      </ul>
+      <p>All of it stays on your device. Uninstalling Stone removes it.</p>
+      <h2>Blocking permissions</h2>
+      <p><strong>iPhone:</strong> Stone uses Apple's Screen Time framework. Apple keeps your app selection private, so Stone cannot see which apps you picked.</p>
+      <p><strong>Android:</strong> Stone uses an Accessibility service only to notice which app is in front during a session, and to show a block screen over the apps you chose. It does not read what is on your screen, see passwords, messages or photos, or collect or send your app usage.</p>
+      <h2>Purchases</h2>
+      <p>Purchases are handled by the App Store or Google Play. Stone does not receive your payment details.</p>
+      <h2>This website</h2>
+      <p>This site uses no cookies and no analytics. It is hosted on GitHub Pages, and GitHub may log visitors' IP addresses for security.</p>
+      <!-- Contact: add the section here once there is a public email address. -->
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Stone</p>
+    <ul>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

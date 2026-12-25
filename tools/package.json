@@ -1,0 +1,7 @@
+{
+  "name": "stone-web-tools",
+  "private": true,
+  "type": "module",
+  "scripts": { "images": "node images.mjs" },
+  "dependencies": { "sharp": "^0.34.0" }
+}
