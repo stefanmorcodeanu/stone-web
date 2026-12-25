@@ -1,5 +1,5 @@
 // The only place to set links. Leave a value empty ('') while there is none:
-// the store buttons then say "Coming soon", and the footer link stays out.
+// the store buttons then open a small "Coming soon", and the footer link stays out.
 const CONFIG = {
   APP_STORE_URL: '',
   PLAY_STORE_URL: '',
@@ -7,49 +7,46 @@ const CONFIG = {
   TERMS_URL: '',
 };
 
-const STORES = {
-  ios: { url: CONFIG.APP_STORE_URL, get: 'Download for iPhone', also: 'Also on iPhone', soon: 'Coming soon on the App Store' },
-  android: { url: CONFIG.PLAY_STORE_URL, get: 'Get it on Google Play', also: 'Also on Android', soon: 'Coming soon on Google Play' },
-};
+const STORES = { ios: CONFIG.APP_STORE_URL, android: CONFIG.PLAY_STORE_URL };
 const device = document.documentElement.dataset.device; // 'ios', 'android' or 'desktop', set in <head>
 
-// Makes `el` a link to the store, or quiet text while there is no link.
-function setStore(el, store, label) {
-  const next = document.createElement(store.url ? 'a' : 'span');
+// Same look and words, as a link to the store or, while there is no link, a button that says "Coming soon".
+function setStore(el, id) {
+  const next = document.createElement(STORES[id] ? 'a' : 'button');
   next.className = el.className;
-  next.classList.toggle('is-soon', !store.url);
-  if (el.dataset.store) next.dataset.store = el.dataset.store;
-  if (store.url) {
-    next.href = store.url;
-    next.append(...label);
+  next.append(...el.childNodes);
+  if (el.dataset.store) next.dataset.store = id;
+  if (el.hasAttribute('aria-label')) next.setAttribute('aria-label', el.getAttribute('aria-label'));
+  if (STORES[id]) {
+    next.href = STORES[id];
   } else {
-    next.textContent = store.soon;
+    next.type = 'button';
+    next.setAttribute('popovertarget', `soon-${id}`);
   }
   el.replaceWith(next);
-  return next;
 }
+for (const el of document.querySelectorAll('.store')) if (STORES[el.dataset.store]) setStore(el, el.dataset.store);
 
-function text(value, className) {
-  const span = document.createElement('span');
-  span.textContent = value;
-  if (className) span.className = className;
-  return span;
-}
-
-for (const group of document.querySelectorAll('.stores')) {
-  for (const el of group.querySelectorAll('[data-store]')) {
-    const id = el.dataset.store;
-    const store = STORES[id];
-    const second = device !== 'desktop' && device !== id;
-    const next = setStore(el, store, second ? [text(store.also, 'to-1179'), text(store.get, 'from-1180')] : [text(store.get)]);
-    if (id === device) group.prepend(next); // the visitor's own store comes first, for the keyboard too
-  }
-}
-
-// Phones: plan buttons open that phone's store. Computers: they keep going to #download.
 if (device !== 'desktop') {
-  for (const el of document.querySelectorAll('.plan-button')) setStore(el, STORES[device], [text(el.textContent)]);
+  // The visitor's own store comes first, for the keyboard too.
+  for (const group of document.querySelectorAll('.stores')) group.prepend(group.querySelector(`[data-store="${device}"]`));
+  // Phones: plan buttons open that phone's store. Computers: they keep going to #download.
+  for (const el of document.querySelectorAll('.plan-button')) setStore(el, device);
 }
+
+// Put "Coming soon" above the button that opens it, or below when there is no room.
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('[popovertarget]');
+  if (!button) return;
+  const soon = document.getElementById(button.getAttribute('popovertarget'));
+  const box = button.getBoundingClientRect();
+  const below = box.top < 90;
+  const half = Math.min(150, innerWidth / 2);
+  soon.classList.add('is-placed');
+  soon.classList.toggle('is-below', below);
+  soon.style.left = `${scrollX + Math.max(half, Math.min(innerWidth - half, box.left + box.width / 2))}px`;
+  soon.style.top = `${scrollY + (below ? box.bottom + 10 : box.top - 10)}px`;
+}, true);
 
 function addFooterLink(label, href) {
   const li = document.createElement('li');

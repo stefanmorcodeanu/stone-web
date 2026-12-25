@@ -14,9 +14,9 @@ Then open <http://localhost:8000/stone-web/>. Add `?platform=ios` or `?platform=
 
 ## Set the links
 
-Everything is in `CONFIG` at the top of `js/main.js`: App Store, Google Play, contact email, terms. While a value is empty, the store buttons say "Coming soon" and the footer link stays out.
+Everything is in `CONFIG` at the top of `js/main.js`: App Store, Google Play, contact email, terms. While a value is empty, the store buttons open a small "Coming soon" message and the footer link stays out.
 
-When the stores are live, also change the "Coming soon" buttons in `index.html` to links, for visitors without JavaScript. When you set a contact email, also add the Contact section to `privacy.html`.
+When the stores are live, also change the store buttons in `index.html` from `<button popovertarget=...>` to `<a href=...>`, for visitors without JavaScript. When you set a contact email, also add the Contact section to `privacy.html`.
 
 ## Replace a screenshot
 

@@ -123,16 +123,26 @@ li > p { color: var(--muted); }
 .skip-link:focus { top: 12px; }
 
 /* Buttons */
-.button { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 6px 26px; border-radius: 12px; border: 1.5px solid var(--outline); font-size: 1.0625rem; line-height: 1.3; font-weight: 600; text-align: center; }
-a.button:hover { border-color: var(--ink); }
+.button { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 6px 26px; border-radius: 12px; border: 1.5px solid var(--outline); background: none; color: var(--ink); font: 600 1.0625rem/1.3 'Mona Sans', system-ui, sans-serif; text-align: center; cursor: pointer; }
+.button:hover { border-color: var(--ink); }
 .stores { display: flex; flex-wrap: wrap; gap: 12px; }
-/* The first store is the main button: the visitor's own, or the App Store on a computer. */
-.stores .store:not(.is-soon):first-child { border-color: transparent; background: var(--ink); color: #fff; }
-.stores a.store:first-child:hover { background: #000; }
-.button.is-soon { border-color: transparent; background: rgba(23, 24, 26, .07); color: var(--ink-2); font-weight: 500; }
-.is-soon { font-size: 1rem; text-wrap: balance; }
-.stores .is-soon { padding-inline: 16px; }
+/* The main button is the visitor's own store, or the App Store on a computer. */
+.stores [data-store="ios"], :root[data-device="android"] .stores [data-store="android"] { border-color: transparent; background: var(--ink); color: #fff; }
+.stores [data-store="ios"]:hover, :root[data-device="android"] .stores [data-store="android"]:hover { background: #000; }
 :root[data-device="android"] .stores [data-store="android"] { order: -1; }
+:root[data-device="android"] .stores [data-store="ios"] { border-color: var(--outline); background: none; color: var(--ink); }
+:root[data-device="android"] .stores [data-store="ios"]:hover { border-color: var(--ink); background: none; }
+/* "Also on ..." is the other store, on phones and tablets. */
+.also { display: none; }
+@media (max-width: 73.6875em) {
+  :root[data-device="ios"] [data-store="android"] .get, :root[data-device="android"] [data-store="ios"] .get { display: none; }
+  :root[data-device="ios"] [data-store="android"] .also, :root[data-device="android"] [data-store="ios"] .also { display: inline; }
+}
+/* "Coming soon", next to the button that opened it. js/main.js sets the place; without it the browser centers it. */
+.soon { width: max-content; max-width: calc(100vw - 32px); padding: 14px 20px; border: 0; border-radius: 12px; background: #fff; color: var(--ink); font-weight: 600; text-align: center; box-shadow: var(--shadow-lifted), 0 0 0 1px rgba(62, 55, 46, .08); }
+.soon:focus { outline: none; }
+.soon.is-placed { position: absolute; inset: auto; margin: 0; transform: translate(-50%, -100%); }
+.soon.is-below { transform: translate(-50%, 0); }
 
 @media (max-width: 27.5em) {
   .stores { flex-direction: column; gap: 10px; }
@@ -377,9 +387,8 @@ a.button:hover { border-color: var(--ink); }
 .plan-yearly { background: var(--ink); color: #fff; position: relative; z-index: 1; box-shadow: var(--shadow-rest); }
 .plan-yearly > p { color: #C9C9CC; }
 .plan-yearly .price strong { color: #fff; }
-.plan-yearly a.button { border-color: transparent; background: var(--amber); color: var(--amber-ink); }
-.plan-yearly a.button:hover { background: #F7C47E; }
-.plan-yearly .is-soon { background: rgba(255, 255, 255, .12); color: #E4E4E6; }
+.plan-yearly .button { border-color: transparent; background: var(--amber); color: var(--amber-ink); }
+.plan-yearly .button:hover { background: #F7C47E; }
 .plan-yearly :focus-visible { outline-color: var(--amber); }
 .included { display: grid; gap: 10px; margin-top: 32px; }
 .included li { position: relative; padding-left: 30px; line-height: 1.53; }

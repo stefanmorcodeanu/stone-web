@@ -93,8 +93,8 @@
         <h1 class="hero-title" id="hero-title">Start with twenty minutes.</h1>
         <p class="hero-lead">Stone locks the apps that distract you, times one short session, and gives you a stone for finishing it.<span class="from-441"> Small sessions add up to the goal.</span></p>
         <div class="stores">
-          <span class="button store is-soon" data-store="ios">Coming soon on the App Store</span>
-          <span class="button store is-soon" data-store="android">Coming soon on Google Play</span>
+          <button class="button store" type="button" data-store="ios" popovertarget="soon-ios"><span class="get">Download for iPhone</span><span class="also">Also on iPhone</span></button>
+          <button class="button store" type="button" data-store="android" popovertarget="soon-android"><span class="get">Get it on Google Play</span><span class="also">Also on Android</span></button>
         </div>
         <p class="hero-note">Try it free for 7 days with the yearly plan. A paid plan is needed after that.</p>
       </div>
@@ -409,8 +409,8 @@
         <h2 id="download-title">Tonight, just one.</h2>
         <p>No account, no ads, no tracking. Everything stays on your phone.</p>
         <div class="stores">
-          <span class="button store is-soon" data-store="ios">Coming soon on the App Store</span>
-          <span class="button store is-soon" data-store="android">Coming soon on Google Play</span>
+          <button class="button store" type="button" data-store="ios" popovertarget="soon-ios"><span class="get">Download for iPhone</span><span class="also">Also on iPhone</span></button>
+          <button class="button store" type="button" data-store="android" popovertarget="soon-android"><span class="get">Get it on Google Play</span><span class="also">Also on Android</span></button>
         </div>
       </div>
       <picture class="closing-stone">
@@ -419,6 +419,10 @@
       </picture>
     </section>
   </main>
+
+  <!-- Opened by the store buttons until js/main.js has the store links. -->
+  <div class="soon" id="soon-ios" popover role="dialog" aria-labelledby="soon-ios-text" tabindex="-1" autofocus><p id="soon-ios-text">Coming soon on the App Store</p></div>
+  <div class="soon" id="soon-android" popover role="dialog" aria-labelledby="soon-android-text" tabindex="-1" autofocus><p id="soon-android-text">Coming soon on Google Play</p></div>
 
   <footer class="site-footer">
     <p>© 2026 Stone</p>
